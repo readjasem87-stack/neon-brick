@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>PeakArena</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#1b2631;color:#fff;display:flex;justify-content:center;min-height:100vh}
+.app{width:100%;max-width:430px;background:#1e2936;display:flex;flex-direction:column;min-height:100vh;position:relative;padding-bottom:118px}
+.v-setup{background:#0f172a;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid #334155;font-size:11px}
+.v-btn{flex:1;background:#1e293b;border:1px solid #475569;color:#e2e8f0;padding:5px 8px;border-radius:8px;text-align:center;font-weight:700;cursor:pointer}
+.v-btn.ok{background:#065f46;border-color:#10b981;color:#a7f3d0}
+.hdr{background:#233140;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+.h-right{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:42px;border:2px solid #cbd5e1;border-radius:4px 4px 18px 18px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px}
+.bal-top{display:flex;align-items:center;gap:6px;font-size:20px;font-weight:800;direction:ltr}
+.vip{background:linear-gradient(90deg,#14b8a6,#0d9488);font-size:10px;padding:2px 6px;border-radius:4px;font-weight:800}
+.pts{font-size:13px;color:#e2e8f0;margin-top:3px;display:flex;align-items:center;gap:6px}
+.ex-btn{background:#d97706;color:#fff;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:700}
+.h-left{text-align:left}
+.online{font-size:15px;font-weight:700;direction:ltr}
+.icons{display:flex;gap:8px;margin-top:6px;justify-content:flex-end;font-size:15px}
+.ticker{background:#111822;padding:5px 10px;font-size:12px;font-weight:700;color:#e2e8f0;white-space:nowrap;overflow:hidden;border-top:1px solid #2c3a4a;border-bottom:1px solid #2c3a4a}
+.t-row{padding:8px 14px;display:flex;justify-content:space-between;align-items:center}
+.last-g{background:linear-gradient(180deg,#4b5563,#1f2937);border:1.5px solid #9ca3af;border-radius:16px;padding:4px 12px;font-size:11px;font-weight:800;color:#f59e0b}
+.cd-lbl{font-size:9px;color:#d97706;text-align:left}
+.cd-val{font-size:26px;font-weight:900;color:#e67e22;line-height:1;direction:ltr}
+.board-wrap{padding:0 42px}
+.b-hdr{display:grid;grid-template-columns:1fr 1fr;font-size:13px;font-weight:800;text-align:center}
+.bh-blue{background:#0284c7;padding:4px;border:1px solid #000}
+.bh-red{background:#dc2626;padding:4px;border:1px solid #000;border-right:none}
+.grid-top{display:grid;grid-template-columns:repeat(13,1fr);grid-template-rows:repeat(6,15px);grid-auto-flow:column;background:#fff;border-left:1px solid #000;border-right:1px solid #000;direction:rtl}
+.grid-bot{display:grid;grid-template-columns:repeat(26,1fr);grid-template-rows:repeat(6,9px);grid-auto-flow:column;background:#fff;border:1px solid #000;direction:rtl}
+.c1,.c2{border-left:1px solid #222;border-bottom:1px solid #222;display:flex;align-items:center;justify-content:center}
+.c1:nth-child(6n),.c2:nth-child(6n){border-bottom:none}
+.d1{width:11px;height:11px;border-radius:50%}
+.d2{width:6px;height:6px;border-radius:50%}
+.red{background:radial-gradient(circle at 35% 30%,#ff6b6b,#dc2626)}
+.blue{background:radial-gradient(circle at 35% 30%,#38bdf8,#0284c7)}
+.mid-cd{display:none;flex-direction:column;align-items:center;justify-content:center;padding:34px 10px 44px;text-align:center}
+.mid-lbl{font-size:20px;font-weight:800;color:#d96b27;margin-bottom:14px}
+.mid-num{font-size:66px;font-weight:900;color:#d96b27;line-height:1;direction:ltr}
+.vid-box{display:none;width:100%;background:#000;height:310px;align-items:center;justify-content:center;overflow:hidden}
+.vid-box video{width:100%;height:100%;object-fit:contain;background:#000}
+.full-crown{position:fixed;inset:0;background:radial-gradient(circle at center,rgba(245,158,11,.28) 0%,rgba(0,0,0,.94) 75%);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;animation:fcIn .4s cubic-bezier(.18,.89,.32,1.25)}
+@keyframes fcIn{0%{transform:scale(.4);opacity:0}100%{transform:scale(1);opacity:1}}
+.fc-svg{width:88vw;max-width:370px;height:auto;filter:drop-shadow(0 0 35px rgba(251,191,36,.95));animation:fcPulse 1.2s infinite alternate}
+@keyframes fcPulse{from{transform:scale(1)}to{transform:scale(1.06)}}
+.fc-title{font-size:34px;font-weight:900;color:#fde047;text-shadow:0 4px 18px rgba(245,158,11,.9);margin-top:-10px;letter-spacing:1px}
+.fc-amt{font-size:42px;font-weight:900;color:#fff;direction:ltr;text-shadow:0 0 20px #22c55e;margin-top:4px}
+.sess{text-align:center;font-size:15px;font-weight:700;color:#cbd5e1;padding:6px 0}
+.snd-row{padding:0 12px 6px}
+.snd{display:inline-flex;align-items:center;gap:5px;background:#0284c7;border:1px solid #38bdf8;border-radius:14px;padding:2px 8px 2px 3px;font-size:10px;font-weight:800;cursor:pointer}
+.snd.off{background:#475569;border-color:#64748b}
+.snd-dot{width:14px;height:14px;background:#e2e8f0;border-radius:50%}
+.tbl-hdr{background:#2c3846;display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;padding:7px 0;font-size:13px;font-weight:700}
+.tbl-body{flex:1;overflow-y:auto;background:#222d3a}
+.trow{display:grid;grid-template-columns:1fr 1fr 1fr;text-align:center;padding:6px 0;font-size:12px;font-weight:700;border-bottom:1px solid #2c3846;direction:ltr}
+.bet-bar{position:fixed;bottom:52px;width:100%;max-width:430px;display:grid;grid-template-columns:1fr 1fr;z-index:10}
+.bbtn{border:none;color:#fff;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bbtn.blue{background:#0284c7}.bbtn.red{background:#dc2626}
+.bbtn:disabled{filter:brightness(.55) saturate(.6)}
+.bt1{font-size:15px;font-weight:800}.bt2{font-size:14px;font-weight:700}
+.nav{position:fixed;bottom:0;width:100%;max-width:430px;height:52px;background:#161f29;border-top:1px solid #2c3a4a;display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+.nitem{display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10px;color:#94a3b8;gap:2px}
+.nitem.act{color:#38bdf8}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:20}
+.mbox{background:#233140;border:1px solid #38bdf8;border-radius:14px;padding:16px;width:290px;text-align:center}
+.mchips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0;direction:ltr}
+.mchip{background:#161f29;border:1px solid #38bdf8;color:#fff;padding:8px 0;border-radius:8px;font-weight:800;cursor:pointer}
+.mclose{background:#475569;border:none;color:#fff;padding:6px 20px;border-radius:8px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="v-setup">
+<label id="lblRed" class="v-btn">📁 فيديو الأحمر<input type="file" accept="video/*" hidden onchange="loadVid('red',this)"></label>
+<label id="lblBlue" class="v-btn">📁 فيديو الأزرق<input type="file" accept="video/*" hidden onchange="loadVid('blue',this)"></label>
+</div>
+<div class="hdr">
+<div class="h-right"><div class="logo">PA</div><div><div class="bal-top"><span id="bal">$50.00</span><span class="vip">VIP4</span></div><div class="pts">العلامة: <span id="pts">58.00</span><span class="ex-btn">مبادلة</span></div></div></div>
+<div class="h-left"><div class="online">Online: <span id="onl">999</span></div><div class="icons"><span>✉️</span><span>❓</span></div></div>
+</div>
+<div class="ticker">Congrats! Hélène win $117 &nbsp;&nbsp;•&nbsp;&nbsp; Congrats! Ken win $17.55</div>
+<div class="t-row">
+<div id="topCdBox"><div class="cd-lbl">العداد التنازلي للمراهنة</div><div id="cd" class="cd-val">00:60</div></div>
+<div class="last-g">👑 LAST GAME</div>
+</div>
+<div id="boardWrap" class="board-wrap">
+<div class="b-hdr"><div class="bh-blue">أزرق: <span id="bc">6</span></div><div class="bh-red">أحمر: <span id="rc">7</span></div></div>
+<div id="gtop" class="grid-top"></div>
+<div id="gbot" class="grid-bot"></div>
+</div>
+<div id="midCd" class="mid-cd">
+<div class="mid-lbl">العداد التنازلي للمراهنة</div>
+<div id="midNum" class="mid-num">10:00</div>
+</div>
+<div id="vidBox" class="vid-box">
+<video id="winVid" playsinline preload="auto"></video>
+</div>
+<div id="fullCrown" class="full-crown">
+<svg class="fc-svg" viewBox="0 0 300 210">
+<defs>
+<linearGradient id="gMain" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="35%" stop-color="#fbbf24"/><stop offset="70%" stop-color="#b45309"/><stop offset="100%" stop-color="#fde047"/></linearGradient>
+<linearGradient id="gShade" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient>
+</defs>
+<polygon points="44,155 18,52 96,104 150,22 204,104 282,52 256,155" fill="url(#gMain)" stroke="#fef9c3" stroke-width="4" stroke-linejoin="round"/>
+<polygon points="96,104 150,22 204,104 150,136" fill="url(#gShade)" opacity=".6"/>
+<rect x="42" y="152" width="216" height="26" rx="8" fill="url(#gMain)" stroke="#fef9c3" stroke-width="3.5"/>
+<circle cx="18" cy="46" r="10" fill="#fef08a"/><circle cx="150" cy="16" r="13" fill="#fef08a"/><circle cx="282" cy="46" r="10" fill="#fef08a"/>
+<polygon points="150,76 162,94 150,112 138,94" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+<circle cx="92" cy="165" r="6" fill="#38bdf8"/><circle cx="150" cy="165" r="7" fill="#ef4444"/><circle cx="208" cy="165" r="6" fill="#38bdf8"/>
+</svg>
+<div class="fc-title">YOU WIN!</div>
+<div id="fcAmt" class="fc-amt">+$0.00</div>
+</div>
+<div id="sessRow" class="sess">الجلسة: <span id="sid">2612180700</span></div>
+<div id="sndRow" class="snd-row"><div id="sndBtn" class="snd" onclick="toggleSnd()"><span>SOUND ON</span><div class="snd-dot"></div></div></div>
+<div class="tbl-hdr"><div>الرقم التعريفي</div><div>اللون</div><div>المال</div></div>
+<div id="tbody" class="tbl-body"></div>
+<div class="bet-bar">
+<button id="bblue" class="bbtn blue" onclick="openBet('blue')"><span class="bt1">الإجمالي: <span id="totB">0</span>$</span><span class="bt2">رهاني: <span id="myB">0</span>$</span></button>
+<button id="bred" class="bbtn red" onclick="openBet('red')"><span class="bt1">الإجمالي: <span id="totR">0</span>$</span><span class="bt2">رهاني: <span id="myR">0</span>$</span></button>
+</div>
+<div class="nav">
+<div class="nitem act"><span>🏠</span><span>الصفحة الرئيسية</span></div>
+<div class="nitem"><span>🎮</span><span>التخمين</span></div>
+<div class="nitem"><span>👤</span><span>أنا</span></div>
+<div class="nitem"><span>💬</span><span>الأحداث</span></div>
+</div>
+</div>
+<div id="modal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+<div class="mbox">
+<div id="mtitle" style="font-weight:800;font-size:15px">اختر مبلغ الرهان</div>
+<div class="mchips"><div class="mchip" onclick="doBet(1)">$1</div><div class="mchip" onclick="doBet(5)">$5</div><div class="mchip" onclick="doBet(10)">$10</div><div class="mchip" onclick="doBet(25)">$25</div></div>
+<button class="mclose" onclick="document.getElementById('modal').style.display='none'">إغلاق</button>
+</div>
+</div>
+<script>
+let endT=Date.now()+60000,sid=2612180700,bal=50,myB=0,myR=0,totB=0,totR=0,curCol='blue',snd=true,nextWin=null,lastSec=60,onl=999,vidStarted=false,crownUntil=0;
+let vidUrls={red:'red.mp4',blue:'blue.mp4'},loadedCount={red:false,blue:false};
+let hist=['blue','blue','blue','blue','blue','red','red','red','red','blue','red','blue','red'];
+const ctx=new(window.AudioContext||window.webkitAudioContext)();
+function loadVid(col,inp){
+const f=inp.files&&inp.files[0];if(!f)return;
+vidUrls[col]=URL.createObjectURL(f);
+loadedCount[col]=true;
+const lbl=document.getElementById(col==='red'?'lblRed':'lblBlue');
+lbl.classList.add('ok');lbl.firstChild.textContent=(col==='red'?'✓ الأحمر جاهز':'✓ الأزرق جاهز');
+if(loadedCount.red&&loadedCount.blue){setTimeout(()=>{document.querySelector('.v-setup').style.display='none'},500)}
+}
+function beep(f,d){if(!snd)return;try{if(ctx.state==='suspended')ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.connect(g);g.connect(ctx.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.stop(ctx.currentTime+d)}catch(e){}}
+function toggleSnd(){snd=!snd;const b=document.getElementById('sndBtn');b.className='snd'+(snd?'':' off');b.firstElementChild.textContent=snd?'SOUND ON':'SOUND OFF';document.getElementById('winVid').muted=!snd}
+function fmt(n){return Number.isInteger(n)?n:n.toFixed(1)}
+function drawGrids(){
+const gt=document.getElementById('gtop');gt.innerHTML='';
+for(let i=0;i<78;i++){const c=document.createElement('div');c.className='c1';if(hist[i])c.innerHTML=`<div class="d1 ${hist[i]}"></div>`;gt.appendChild(c)}
+const g=[];let col=0,row=0,last=null;const occ=(x,y)=>g[x]&&g[x][y];
+hist.forEach((v,i)=>{if(i===0){col=0;row=0}else if(v===last){if(row+1<6&&!occ(col,row+1))row++;else col++}else{col=0;while(occ(col,0))col++;row=0}if(!g[col])g[col]=[];g[col][row]=v;last=v});
+const gb=document.getElementById('gbot');gb.innerHTML='';
+for(let c=0;c<26;c++)for(let r=0;r<6;r++){const cell=document.createElement('div');cell.className='c2';if(g[c]&&g[c][r])cell.innerHTML=`<div class="d2 ${g[c][r]}"></div>`;gb.appendChild(cell)}
+document.getElementById('bc').textContent=hist.filter(x=>x==='blue').length;
+document.getElementById('rc').textContent=hist.filter(x=>x==='red').length;
+}
+function addRow(id,col,amt){const tb=document.getElementById('tbody'),d=document.createElement('div');d.className='trow';d.innerHTML=`<span>$${amt}</span><span style="color:${col==='red'?'#f87171':'#38bdf8'}">${col}</span><span>${id}</span>`;tb.prepend(d);if(tb.children.length>18)tb.lastChild.remove()}
+function openBet(c){if(endT-Date.now()<=10000)return;curCol=c;document.getElementById('mtitle').textContent='الرهان على '+(c==='blue'?'الأزرق':'الأحمر');document.getElementById('modal').style.display='flex'}
+function doBet(v){if(endT-Date.now()<=10000)return;if(bal<v){bal=50;document.getElementById('bal').textContent='$'+bal.toFixed(2);return}bal=+(bal-v).toFixed(2);document.getElementById('bal').textContent='$'+bal.toFixed(2);if(curCol==='blue'){myB+=v;totB=+(totB+v).toFixed(1);document.getElementById('myB').textContent=myB;document.getElementById('totB').textContent=fmt(totB)}else{myR+=v;totR=+(totR+v).toFixed(1);document.getElementById('myR').textContent=myR;document.getElementById('totR').textContent=fmt(totR)}addRow('YOU-VIP4',curCol,v);document.getElementById('modal').style.display='none';beep(660,.12)}
+setInterval(()=>{
+const now=Date.now(),rem=Math.max(0,endT-now),sec=Math.ceil(rem/1000),sInt=Math.floor(rem/1000),ms=Math.floor((rem%1000)/10);
+document.getElementById('fullCrown').style.display=now<crownUntil?'flex':'none';
+if(sec!==lastSec&&Math.random()<.55){onl=Math.max(850,Math.min(1250,onl+Math.floor(Math.random()*9)-4));document.getElementById('onl').textContent=onl}
+if(rem<=0){
+const w=nextWin||(Math.random()<.5?'blue':'red');hist.push(w);if(hist.length>78)hist.shift();drawGrids();
+const v=document.getElementById('winVid');v.pause();v.removeAttribute('src');v.load();
+let winAmt=0;
+if(w==='blue'&&myB>0)winAmt=+((myB*2)-0.01).toFixed(2);
+else if(w==='red'&&myR>0)winAmt=+((myR*2)-0.01).toFixed(2);
+if(winAmt>0){bal=+(bal+winAmt).toFixed(2);document.getElementById('fcAmt').textContent='+$'+winAmt.toFixed(2);crownUntil=now+3500;beep(880,.35)}
+else if(myB>0||myR>0)beep(240,.25);
+document.getElementById('bal').textContent='$'+bal.toFixed(2);myB=0;myR=0;totB=0;totR=0;
+document.getElementById('myB').textContent=0;document.getElementById('myR').textContent=0;document.getElementById('totB').textContent=0;document.getElementById('totR').textContent=0;
+document.getElementById('tbody').innerHTML='';sid++;document.getElementById('sid').textContent=sid;nextWin=null;vidStarted=false;endT=Date.now()+60000;lastSec=60;return;
+}
+if(rem>10000){
+document.getElementById('topCdBox').style.visibility='visible';document.getElementById('boardWrap').style.display='block';
+document.getElementById('midCd').style.display='none';document.getElementById('vidBox').style.display='none';
+document.getElementById('sessRow').style.display='block';document.getElementById('sndRow').style.display='block';
+document.getElementById('cd').textContent='00:'+String(sec).padStart(2,'0');
+document.getElementById('bblue').disabled=document.getElementById('bred').disabled=false;
+if(Math.random()<.16){
+const rc=Math.random()<.5?'blue':'red',pool=[0.1,0.2,0.4,0.5,1,1.9,3.9,5,6,8,15,25,50,90],ra=pool[Math.floor(Math.random()*pool.length)];
+if(rc==='blue'){totB=+(totB+ra).toFixed(1);document.getElementById('totB').textContent=fmt(totB)}else{totR=+(totR+ra).toFixed(1);document.getElementById('totR').textContent=fmt(totR)}
+addRow(Math.floor(100000+Math.random()*2899999),rc,ra);
+}
+}else if(rem>5000){
+if(!nextWin)nextWin=Math.random()<.5?'blue':'red';
+document.getElementById('topCdBox').style.visibility='hidden';document.getElementById('boardWrap').style.display='none';
+document.getElementById('midCd').style.display='flex';document.getElementById('vidBox').style.display='none';
+document.getElementById('sessRow').style.display='none';document.getElementById('sndRow').style.display='block';
+document.getElementById('midNum').textContent=String(sInt).padStart(2,'0')+':'+String(ms).padStart(2,'0');
+document.getElementById('bblue').disabled=document.getElementById('bred').disabled=true;document.getElementById('modal').style.display='none';
+if(sec!==lastSec)beep(520,.07);
+}else{
+document.getElementById('topCdBox').style.visibility='hidden';document.getElementById('boardWrap').style.display='none';
+document.getElementById('midCd').style.display='none';document.getElementById('vidBox').style.display='flex';
+document.getElementById('sessRow').style.display='none';document.getElementById('sndRow').style.display='none';
+if(!vidStarted){
+vidStarted=true;const v=document.getElementById('winVid');
+v.src=vidUrls[nextWin];v.muted=!snd;v.currentTime=0;
+v.play().catch(()=>{v.muted=true;v.play()});
+}
+}
+lastSec=sec;
+},50);
+drawGrids();
+</script>
+</body>
+</html>
+
